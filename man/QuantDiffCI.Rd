@@ -9,13 +9,13 @@ QuantDiffCI(counts0, counts1, q = 0.5, B = 2000, alpha = 0.05)
 \arguments{
 \item{counts0}{Counts per level in the reference arm.}
 
-\item{counts1}{Counts per level in the tretment arm.}
+\item{counts1}{Counts per level in the treatment arm.}
 
 \item{q}{Quantile probability.}
 
-\item{B}{Bootstrap replicates.}
+\item{B}{Number of bootstrap replicates.}
 
-\item{alpha}{Alpha level.}
+\item{alpha}{Alpha level for the confidence interval.}
 }
 \value{
 Numeric vector containing the quantile probability `Quantile`, the

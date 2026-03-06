@@ -9,14 +9,14 @@ ProbIndexDiffCI(counts0, counts1, B = 2000, alpha = 0.05)
 \arguments{
 \item{counts0}{Counts per level in the reference arm.}
 
-\item{counts1}{Counts per level in the tretment arm.}
+\item{counts1}{Counts per level in the treatment arm.}
 
-\item{B}{Bootstrap replicates.}
+\item{B}{Number of bootstrap replicates.}
 
-\item{alpha}{Alpha level.}
+\item{alpha}{Alpha level for the confidence interval.}
 }
 \value{
-Numeric vector containing the probability indices for arms 1 `Arm1` and 0 `Arm0`, 
+Numeric vector containing the probability indices for arms 1 `Arm1` and 0 `Arm0`,
 the difference `Delta`, and the lower `L` and upper `U` confidence bounds.
 }
 \description{

@@ -2,22 +2,20 @@
 % Please edit documentation in R/Index.R
 \name{ProbIndexDiffP}
 \alias{ProbIndexDiffP}
-\title{Generate Permutation P-value for the Difference in in Probability Indices.}
+\title{Generate Permutation P-value for the Difference in Probability Indices.}
 \usage{
-ProbIndexDiffP(counts0, counts1, B = 2000, q = 0.5)
+ProbIndexDiffP(counts0, counts1, B = 2000)
 }
 \arguments{
 \item{counts0}{Counts per level in the reference arm.}
 
-\item{counts1}{Counts per level in the tretment arm.}
+\item{counts1}{Counts per level in the treatment arm.}
 
-\item{B}{Bootstrap replicates.}
-
-\item{q}{Quantile probability.}
+\item{B}{Number of permutation replicates.}
 }
 \value{
-Numeric vector containing the probability indices for arms 1 `Arm1` and 0 `Arm0`, 
-the difference `Delta`, and the Pvalue.
+Numeric vector containing the probability indices for arms 1 `Arm1` and 0 `Arm0`,
+the difference `Delta`, and the permutation p-value `P`.
 }
 \description{
 Permutation p-value for the difference in probability indices:

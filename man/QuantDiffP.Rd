@@ -9,9 +9,9 @@ QuantDiffP(counts0, counts1, B = 2000, q = 0.5)
 \arguments{
 \item{counts0}{Counts per level in the reference arm.}
 
-\item{counts1}{Counts per level in the tretment arm.}
+\item{counts1}{Counts per level in the treatment arm.}
 
-\item{B}{Bootstrap replicates.}
+\item{B}{Number of permutation replicates.}
 
 \item{q}{Quantile probability.}
 }

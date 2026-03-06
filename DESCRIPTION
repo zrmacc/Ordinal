@@ -1,6 +1,8 @@
 Package: Ordinal
 Title: Functions for Ordinal Data
-Version: 0.0.1
+Version: 0.0.2
+Author: Zachary McCaw [aut, cre]
+Maintainer: Zachary McCaw <zmccaw@alumni.harvard.edu>
 Authors@R: 
     person(given = "Zachary",
            family = "McCaw",
@@ -12,7 +14,10 @@ Description: Provides functions for inference on the difference in event rates, 
 Depends: R (>= 3.5.0)
 License: GPL-3
 Encoding: UTF-8
-LazyData: true
-Imports:
-	cmprsk
-RoxygenNote: 7.0.2
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+RoxygenNote: 7.3.3

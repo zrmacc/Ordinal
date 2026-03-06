@@ -12,7 +12,7 @@ FindQuantile(counts, q)
 \item{q}{Quantile.}
 }
 \value{
-Numeric interpolated quantile.
+Numeric quantile (linear interpolation between level midpoints).
 }
 \description{
 Find Quantile of Ordinal Categorical Data.

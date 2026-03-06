@@ -7,15 +7,15 @@
 ProbIndex(counts1, counts0)
 }
 \arguments{
-\item{counts1}{Counts per level in the tretment arm.}
+\item{counts1}{Counts per level in the treatment arm.}
 
 \item{counts0}{Counts per level in the reference arm.}
 }
 \value{
-Numeric interpolated quantile.
+Numeric probability index in [0, 1].
 }
 \description{
-Estimates the probability that the typical response in the 
+Estimates the probability that the typical response in the
 treatment arm is greater than the typical response in the
 reference arm, \eqn{P(Y_{1} > Y_{0})}.
 }

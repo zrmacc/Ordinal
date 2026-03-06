@@ -1,19 +1,21 @@
 ---
-title: "README"
-author: "Zachary McCaw"
-date: "`r Sys.Date()`"
 output: 
-  html_document: 
-    keep_md: TRUE
+  github_document
 --- 
 
 ```{r global_options, include=FALSE}
-knitr::opts_chunk$set(cache = TRUE)
+knitr::opts_chunk$set(cache = FALSE)
 ```
 
-# Description
+# Ordinal
+## Comparison of ordinal outcomes
 
-This package provides functions for inference the difference in quantiles and probability indices comparing two treatment arms. 
+[![R CMD Check](https://github.com/zrmacc/Ordinal/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/zrmacc/Ordinal/actions/workflows/R-CMD-check.yaml)
+
+Zachary R. McCaw <br>
+Updated: 2026-03-06
+
+This package provides functions for inference on the difference in quantiles and probability indices comparing two treatment arms. 
 
 # Installation
 
@@ -36,7 +38,7 @@ show(arm1)
 
 ## Difference in Quantiles
 
-To find a confidence interval and p-vaue for the difference in medians $q = 0.5$:
+To find a confidence interval and p-value for the difference in medians (q = 0.5):
 ```{r}
 # Confidence interval calculation.
 ci <- QuantDiffCI(
@@ -55,16 +57,13 @@ pval <- QuantDiffP(
 round(pval, digits = 2)
 ```
 
-Note that the medians are linearly interpolated within integer bins. 
+Note that the medians are linearly interpolated between integer bins. 
 
 ## Difference in Probability Indices
 
-The difference in probability indices is defined as:
-$$
-\Delta = P(Y_{1} > Y_{0}) - P(Y_{0} > Y_{1}).
-$$
+The difference in probability indices is the probability that a random response from the treatment arm exceeds one from the reference arm, minus the reverse probability.
 
-To find a confidence interval and p-vaue for the difference in probability indices:
+To find a confidence interval and p-value for the difference in probability indices:
 ```{r}
 # Confidence interval calculation.
 ci <- ProbIndexDiffCI(

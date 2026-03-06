@@ -1,21 +1,27 @@
 
-# Description
+# Ordinal
 
-This package provides functions for inference the difference in quantiles and probability indices comparing two treatment arms. 
+## Comparison of ordinal outcomes
+
+[![R CMD
+Check](https://github.com/zrmacc/Ordinal/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/zrmacc/Ordinal/actions/workflows/R-CMD-check.yaml)
+
+Zachary R. McCaw <br> Updated: 2026-03-06
+
+This package provides functions for inference on the difference in
+quantiles and probability indices comparing two treatment arms.
 
 # Installation
 
-
-```r
+``` r
 devtools::install_github(repo = 'zrmacc/Ordinal')
 ```
 
 # Examples
 
-Simulated example data. 
+Simulated example data.
 
-
-```r
+``` r
 library(Ordinal)
 arm0 <- as.numeric(rmultinom(n = 1, size = 200, prob = c(0.25, 0.25, 0.25, 0.25)))
 arm1 <- as.numeric(rmultinom(n = 1, size = 200, prob = c(0.10, 0.30, 0.30, 0.30)))
@@ -23,25 +29,22 @@ names(arm0) = names(arm1) <- paste0('Category ', seq(1:4))
 show(arm0)
 ```
 
-```
-## Category 1 Category 2 Category 3 Category 4 
-##         43         45         62         50
-```
+    ## Category 1 Category 2 Category 3 Category 4 
+    ##         52         48         53         47
 
-```r
+``` r
 show(arm1)
 ```
 
-```
-## Category 1 Category 2 Category 3 Category 4 
-##         28         46         70         56
-```
+    ## Category 1 Category 2 Category 3 Category 4 
+    ##         25         56         58         61
 
 ## Difference in Quantiles
 
-To find a confidence interval and p-vaue for the difference in medians $q = 0.5$:
+To find a confidence interval and p-value for the difference in medians
+(q = 0.5):
 
-```r
+``` r
 # Confidence interval calculation.
 ci <- QuantDiffCI(
   counts0 = arm0,
@@ -51,12 +54,10 @@ ci <- QuantDiffCI(
 round(ci, digits = 2)
 ```
 
-```
-## Quantile     Arm1     Arm0    Delta        L        U 
-##     0.50     2.82     2.33     0.49     0.25     0.71
-```
+    ## Quantile     Arm1     Arm0    Delta        L        U 
+    ##     0.50     2.83     2.50     0.33     0.01     0.65
 
-```r
+``` r
 # P-value calculation. 
 pval <- QuantDiffP(
   counts0 = arm0,
@@ -66,23 +67,21 @@ pval <- QuantDiffP(
 round(pval, digits = 2)
 ```
 
-```
-## Quantile     Arm1     Arm0    Delta        P 
-##     0.50     2.82     2.33     0.49     0.00
-```
+    ## Quantile     Arm1     Arm0    Delta        P 
+    ##     0.50     2.83     2.50     0.33     0.05
 
-Note that the medians are linearly interpolated within integer bins. 
+Note that the medians are linearly interpolated between integer bins.
 
 ## Difference in Probability Indices
 
-The difference in probability indices is defined as:
-$$
-\Delta = P(Y_{1} > Y_{0}) - P(Y_{0} > Y_{1}).
-$$
+The difference in probability indices is the probability that a random
+response from the treatment arm exceeds one from the reference arm,
+minus the reverse probability.
 
-To find a confidence interval and p-vaue for the difference in probability indices:
+To find a confidence interval and p-value for the difference in
+probability indices:
 
-```r
+``` r
 # Confidence interval calculation.
 ci <- ProbIndexDiffCI(
   counts0 = arm0,
@@ -91,12 +90,10 @@ ci <- ProbIndexDiffCI(
 round(ci, digits = 2)
 ```
 
-```
-##  Arm1  Arm0 Delta     L     U 
-##  0.49  0.26  0.23  0.13  0.32
-```
+    ##  Arm1  Arm0 Delta     L     U 
+    ##  0.45  0.30  0.15  0.04  0.26
 
-```r
+``` r
 # P-value calculation. 
 pval <- ProbIndexDiffP(
   counts0 = arm0,
@@ -105,7 +102,5 @@ pval <- ProbIndexDiffP(
 round(pval, digits = 2)
 ```
 
-```
-##  Arm1  Arm0 Delta     P 
-##  0.49  0.26  0.23  0.00
-```
+    ##  Arm1  Arm0 Delta     P 
+    ##  0.45  0.30  0.15  0.01

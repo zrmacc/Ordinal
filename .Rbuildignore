@@ -1,0 +1,17 @@
+# IDE and project
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.Rhistory$
+^\.DS_Store$
+^\.lintr$
+^\.\.Rcheck$
+
+# Git and CI (exclude from package tarball)
+^\.github$
+^\.gitignore$
+
+# README build artifacts
+^README\.Rmd$
+^README\.cache$
+^README_cache$
+^README\.html$

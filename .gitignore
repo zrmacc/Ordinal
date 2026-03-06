@@ -1,1 +1,42 @@
+# IDE and project
 .Rproj.user
+.Rhistory
+.DS_Store
+.lintr
+
+# R and knitr cache
+*.Rproj
+.Rproj.user/
+*.RData
+*.rda
+*.rds
+*~
+.Rapp.history
+
+# README and vignette build artifacts
+README_cache
+README_cache/
+README.html
+*.html
+vignettes/*_cache/
+vignettes/*.html
+
+# Package build
+*.tar.gz
+*.zip
+*.o
+*.so
+*.dll
+*.dylib
+
+# Test and check artifacts
+.Rcheck/
+revdep/
+*.log
+*.Rout
+.cache/
+
+# Development (optional; uncomment if desired)
+# Development/
+# docs/
+# pkgdown/

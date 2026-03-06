@@ -9,7 +9,7 @@ PermCounts(counts0, counts1)
 \arguments{
 \item{counts0}{Counts per level in the reference arm.}
 
-\item{counts1}{Counts per level in the tretment arm.}
+\item{counts1}{Counts per level in the treatment arm.}
 }
 \value{
 Levels by 2 matrix of permuted counts.
