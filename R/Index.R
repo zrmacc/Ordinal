@@ -11,6 +11,9 @@ ProbIndex <- function(counts1, counts0) {
   p1 <- counts1 / sum(counts1)
   p0 <- counts0 / sum(counts0)
   n <- length(p1)
+  if (!n || length(p0) != n || any(!is.finite(c(p0, p1))))
+    stop("Supply aligned counts with positive totals.")
+  if (n == 1L) return(0)
   out <- 0
   for (i in 1:(n - 1)) {
     out <- out + sum(p0[i] * p1[(i + 1):n])
